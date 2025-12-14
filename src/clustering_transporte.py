@@ -25,7 +25,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import silhouette_score
 
 
-def crear_dataset_simulado(n=400, seed=123):
+def crear_dataset_simulado(n=400, seed=999):
     rng = np.random.default_rng(seed)
 
     dist_km = rng.uniform(2, 35, size=n).round(2)
@@ -63,7 +63,7 @@ def preprocesar(df):
     return X, X_scaled, scaler
 
 
-def metodo_codo(X_scaled, k_min=2, k_max=10, seed=123):
+def metodo_codo(X_scaled, k_min=2, k_max=10, seed=999):
     inertias = []
     ks = list(range(k_min, k_max + 1))
 
@@ -75,7 +75,7 @@ def metodo_codo(X_scaled, k_min=2, k_max=10, seed=123):
     return ks, inertias
 
 
-def evaluar_silhouette(X_scaled, k_min=2, k_max=10, seed=123):
+def evaluar_silhouette(X_scaled, k_min=2, k_max=10, seed=999):
     scores = []
     ks = list(range(k_min, k_max + 1))
 
@@ -89,7 +89,7 @@ def evaluar_silhouette(X_scaled, k_min=2, k_max=10, seed=123):
     return ks, scores
 
 
-def entrenar_kmeans(X_scaled, k, seed=123):
+def entrenar_kmeans(X_scaled, k, seed=999):
     model = KMeans(n_clusters=k, random_state=seed, n_init=10)
     labels = model.fit_predict(X_scaled)
     return model, labels
@@ -128,7 +128,7 @@ def main():
     os.makedirs("outputs", exist_ok=True)
 
     # 1) DATOS
-    df = crear_dataset_simulado(n=400, seed=123)
+    df = crear_dataset_simulado(n=400, seed=999)
     dataset_path = "data/raw/dataset_transporte_no_supervisado.csv"
     df.to_csv(dataset_path, index=False)
 
@@ -136,7 +136,7 @@ def main():
     X, X_scaled, scaler = preprocesar(df)
 
     # 3) SELECCION DE K (codo y silhouette)
-    ks, inertias = metodo_codo(X_scaled, k_min=2, k_max=10, seed=123)
+    ks, inertias = metodo_codo(X_scaled, k_min=2, k_max=10, seed=999)
     guardar_grafico_linea(
         ks,
         inertias,
@@ -146,7 +146,7 @@ def main():
         "outputs/codo_inercia.png"
     )
 
-    ks2, sil_scores = evaluar_silhouette(X_scaled, k_min=2, k_max=10, seed=123)
+    ks2, sil_scores = evaluar_silhouette(X_scaled, k_min=2, k_max=10, seed=999)
     guardar_grafico_linea(
         ks2,
         sil_scores,
@@ -160,7 +160,7 @@ def main():
     best_k = int(ks2[int(np.argmax(sil_scores))])
 
     # 4) ENTRENAR MODELO
-    model, labels = entrenar_kmeans(X_scaled, k=best_k, seed=123)
+    model, labels = entrenar_kmeans(X_scaled, k=best_k, seed=999)
 
     # 5) RESULTADOS Y DESCRIPCION
     conteo, promedios = describir_clusters(df, labels)
