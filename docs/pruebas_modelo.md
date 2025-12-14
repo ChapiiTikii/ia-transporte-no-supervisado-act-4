@@ -121,3 +121,13 @@ El hecho de que el valor óptimo de k se mantenga constante indica que el modelo
 Las variaciones observadas en la composición interna de los clusters son esperables en algoritmos como K-means, ya que dependen del punto de partida del proceso de agrupamiento. Sin embargo, la estructura general del modelo se conserva, lo que sugiere que los patrones identificados no dependen de una configuración específica de la semilla.
 
 Este resultado refuerza la robustez del modelo y confirma la coherencia del proceso de aprendizaje no supervisado aplicado al sistema de transporte masivo.
+
+## Conclusiones de las pruebas realizadas
+
+A partir de las pruebas realizadas sobre el modelo de aprendizaje no supervisado, se evidenció que el algoritmo de clustering K-means es capaz de identificar agrupamientos coherentes dentro del conjunto de datos del sistema de transporte masivo, aun cuando no se dispone de una variable objetivo.
+
+La evaluación mediante el método del codo y el silhouette score permitió seleccionar un número de clusters adecuado, obteniendo resultados consistentes en las distintas ejecuciones del modelo. El hecho de que el valor óptimo de k se mantuviera estable al modificar la semilla aleatoria indica que el modelo presenta un comportamiento robusto y no depende de una inicialización específica.
+
+Si bien los valores del silhouette score son moderados, estos resultados son esperables dado que el conjunto de datos es simulado y contiene múltiples variables que influyen de manera conjunta en el comportamiento de los trayectos. Aun así, los clusters obtenidos permiten identificar perfiles diferenciados de viaje, relacionados con la distancia, el número de estaciones, los transbordos y las condiciones de operación.
+
+En conclusión, el modelo cumple con el objetivo del aprendizaje no supervisado al descubrir patrones relevantes en los datos sin utilizar etiquetas previas, y constituye una herramienta útil para el análisis exploratorio del sistema de transporte masivo.
