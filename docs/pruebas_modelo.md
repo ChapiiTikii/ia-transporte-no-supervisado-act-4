@@ -91,3 +91,33 @@ La distribución es relativamente balanceada, sin clusters extremadamente peque�
 Los clusters obtenidos permiten identificar distintos perfiles de viaje dentro del sistema de transporte masivo, diferenciando trayectos según su distancia, número de estaciones, cantidad de transbordos y condiciones del entorno.
 
 Aunque el valor del silhouette score es moderado, el resultado es coherente con un conjunto de datos simulado y multidimensional, donde los límites entre grupos no son completamente definidos. El modelo cumple con el objetivo del aprendizaje no supervisado al descubrir patrones sin utilizar etiquetas previas.
+
+
+## Prueba 2 – Estabilidad del modelo ante cambio de semilla
+
+### Objetivo
+Evaluar la estabilidad del modelo de clustering al modificar la semilla aleatoria utilizada en el algoritmo K-means, manteniendo constantes el tamaño del dataset, las variables y el rango de clusters evaluado.
+
+
+### Configuración del experimento
+- Tamaño del dataset: 400 registros
+- Algoritmo: K-means
+- Rango de clusters evaluado: k = 2 a k = 10
+- Preprocesamiento: estandarización de variables
+- Cambio realizado: semilla aleatoria modificada de 123 a 999
+
+
+### Resultados obtenidos
+Tras ejecutar nuevamente el modelo con la nueva semilla, se obtuvieron los siguientes resultados:
+
+- **Número de clusters elegido (k): 10**
+- La distribución de los registros entre clusters presentó variaciones leves respecto a la prueba anterior.
+- Los valores promedio de las variables por cluster también mostraron pequeñas diferencias.
+
+
+### Interpretación
+El hecho de que el valor óptimo de k se mantenga constante indica que el modelo presenta un comportamiento estable frente a cambios en la inicialización aleatoria de los centroides.
+
+Las variaciones observadas en la composición interna de los clusters son esperables en algoritmos como K-means, ya que dependen del punto de partida del proceso de agrupamiento. Sin embargo, la estructura general del modelo se conserva, lo que sugiere que los patrones identificados no dependen de una configuración específica de la semilla.
+
+Este resultado refuerza la robustez del modelo y confirma la coherencia del proceso de aprendizaje no supervisado aplicado al sistema de transporte masivo.
